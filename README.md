@@ -1,5 +1,3 @@
-# Frontend
-
 # 10 Days Frontend Practice
 
 This folder contains my 10 days HTML, CSS and JavaScript practice projects.
