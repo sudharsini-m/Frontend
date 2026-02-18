@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #text1{
+            background-color: cadetblue;
+            color: white;
+            text-align: center;
+        }
+        #text2{
+            background-color: cadetblue;
+            color: white;
+            text-align: center;
+        }
+        #button1{
+            background-color: green;
+            width: 100px;
+            color: white;
+            border-radius: 20px;
+        }
+        #button2{
+            background-color: red;
+            width: 100px;
+            color: white;
+            border-radius: 20px;
+        }
+    </style>    
+</head>
+<body>
+    <h1 id="text1">Is javascript is easy ?</h1>
+    <button id="button1">yes</button>
+    <button id="button2">no</button>
+    <h1 id="text2">Answer</h1>
+
+</body>
+<script>
+    document.getElementById("button1").onclick =function(){
+        document.getElementById("text2").innerHTML="Yes javascript is easy"
+    }
+    document.getElementById("button2").onclick =function(){
+        document.getElementById("text2").innerHTML="No, if you not pratice"
+    }
+</script>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: white;
+            margin: 0;
+        }
+        .main{
+            width: 50vw;
+            height: 80vh;
+            background-color: aqua;
+            position: relative;
+            top: 10vh;
+            left: 25vw;
+            font-size: x-large;
+            border-radius: 15px;
+            border: 3px solid white;
+            color: white;
+            text-align: center;
+        }
+        input{
+            width: 400px;
+            height: 50px;
+            border-radius: 10px;
+            font-size: large;
+        }
+        button{
+            width: 200px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            font-size: large;
+            margin-top: 10px;
+        }
+        ::placeholder{
+            font-size: larger;
+            color: black;
+            padding-left: 40px;
+        }
+        .removebutton{
+            background-color: red;
+            width: 100px;
+            height: 35px;
+            border-radius: 10px;
+            font-size: medium;
+        }
+        .sub{
+            width: 50%;
+            height: 30px;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            margin-top: 10px;
+        }
+        #todolist{
+            overflow-y: auto;
+            margin-top: 20px;
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h1>To Do List</h1>
+        <input type="text" id="todoinput" placeholder="Enter task"> 
+        <br>
+        <button type="button" onclick="addToDo()">Add task</button>
+        <div id="todolist">
+            
+        </div>
+    </div>
+    <script>
+        function addToDo(){
+            let taskvalue=document.getElementById('todoinput').value;
+            if(taskvalue==""){
+                return;
+            }
+            let taskstore=document.createElement("div");
+            taskstore.className="sub"
+            let tasktext=document.createElement("span");
+            tasktext.innerHTML=taskvalue;
+            let removebutton=document.createElement("button");
+            removebutton.innerHTML="Remove"
+            removebutton.className="removebutton"
+            removebutton.onclick=function(){
+                taskstore.remove();
+            }
+            taskstore.appendChild(tasktext);
+            taskstore.appendChild(removebutton);
+            document.getElementById("todolist").appendChild(taskstore);
+            document.getElementById('todoinput').value="";
+
+        }
+    </script>
+</body>
+</html>
